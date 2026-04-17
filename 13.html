@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        form {
+            width: 400px;
+            margin: auto;
+        }
+        input, select, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Student Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    
+    Enrollment Number:
+    <input type="text" id="enroll">
+    <span class="error" id="enrollError"></span>
+
+    Name:
+    <input type="text" id="name">
+    <span class="error" id="nameError"></span>
+
+    Email:
+    <input type="text" id="email">
+    <span class="error" id="emailError"></span>
+
+    Password:
+    <input type="password" id="password">
+    <span class="error" id="passError"></span>
+
+    Confirm Password:
+    <input type="password" id="confirmPassword">
+    <span class="error" id="confirmPassError"></span>
+
+    Phone Number:
+    <input type="text" id="phone">
+    <span class="error" id="phoneError"></span>
+
+    Address:
+    <textarea id="address"></textarea>
+    <span class="error" id="addressError"></span>
+
+    Gender:
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <span class="error" id="genderError"></span>
+
+    Branch:
+    <select id="branch">
+        <option value="">Select Branch</option>
+        <option>CSE</option>
+        <option>IT</option>
+        <option>ECE</option>
+        <option>ME</option>
+        <option>CE</option>
+    </select>
+    <span class="error" id="branchError"></span>
+
+    <br><br>
+    <input type="submit" value="Submit">
+
+</form>
+
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(e => e.innerHTML = "");
+
+    let enroll = document.getElementById("enroll").value.trim();
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let phone = document.getElementById("phone").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let branch = document.getElementById("branch").value;
+    let gender = document.querySelector('input[name="gender"]:checked');
+
+    // Validation checks
+    if (enroll === "") {
+        document.getElementById("enrollError").innerHTML = "Enrollment number required";
+        valid = false;
+    }
+
+    if (!/^[A-Za-z ]+$/.test(name)) {
+        document.getElementById("nameError").innerHTML = "Enter valid name";
+        valid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        valid = false;
+    }
+
+    if (password.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPassError").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        document.getElementById("phoneError").innerHTML = "Enter valid 10-digit phone number";
+        valid = false;
+    }
+
+    if (address === "") {
+        document.getElementById("addressError").innerHTML = "Address required";
+        valid = false;
+    }
+
+    if (!gender) {
+        document.getElementById("genderError").innerHTML = "Select gender";
+        valid = false;
+    }
+
+    if (branch === "") {
+        document.getElementById("branchError").innerHTML = "Select branch";
+        valid = false;
+    }
+
+    // If all validations pass
+    if (valid) {
+        alert("Registered Successfully!");
+        return true;
+    }
+
+    return false;
+}
+</script>
+
+</body>
+</html>
